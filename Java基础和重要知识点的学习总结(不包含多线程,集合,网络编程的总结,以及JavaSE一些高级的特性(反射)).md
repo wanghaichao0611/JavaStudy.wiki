@@ -46,7 +46,7 @@
 ### 看数据结构和算法的总结
 ## 第十三章-第十六章 Java的GUI
 ### 一般不重要不总结.
-## 第十七章-Javas数据库程序设计
+## 第十七章-Java数据库程序设计
 ### 1.数据库的知识暂不总结,会放到单独的数据库的学习总结中.
 ### 2.JDBC不能直接访问数据库，需要第三方厂商提供的JDBC驱动程序,老版本与新版本的Mysql连接，差别在com.mysql.(cj新版本).jdbc.Driver,连接时的url需要加上serverTimezone=UTC(时区).
 ### 3.Class.forName(JDBC驱动程序类)->Connection连接对象->Statement操纵SQL->ResultSet结果集,finally一定要关闭close对象连接.
