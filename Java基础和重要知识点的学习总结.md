@@ -40,6 +40,20 @@
 ### 2.try-catch-finally,最后一定会执行finally.
 ## 第十章-Java语言的输入输出与文件处理(这一章节暂时不总结，等Netty学习完成带上socket一起补上)
 ### 略
+## 第十一章-多线程(这一章节的知识点总结在并发编程中)
+### 看并发编程的总结
+## 第十二章-泛型与容器类(这一章的主要内容总结在数据结构和算法中)
+### 看数据结构和算法的总结
+## 第十三章-第十六章 Java的GUI
+### 一般不重要不总结.
+## 第十七章-Javas数据库程序设计
+### 1.数据库的知识暂不总结,会放到单独的数据库的学习总结中.
+### 2.JDBC不能直接访问数据库，需要第三方厂商提供的JDBC驱动程序,老版本与新版本的Mysql连接，差别在com.mysql.(cj新版本).jdbc.Driver,连接时的url需要加上serverTimezone=UTC(时区).
+### 3.Class.forName(JDBC驱动程序类)->Connection连接对象->Statement操纵SQL->ResultSet结果集,finally一定要关闭close对象连接.
+### 4.createStatement和preparedStatement接口的区别是后者可用于执行动态的SQL语句,callableStatement接口是处理存储过程，sql语句和原生sql相差不大.
+### 5.setAutoCommit可以关闭自动提交事务,commit手动提交事务,rollback作为回滚是保护数据的一致性,同样也可以全部回滚和部分回滚，即设置一个保存点，回滚自动回滚到指定的保存点.
+## 第十八章-Java网络编程
+### 这一章的知识点统编在Netty中，Netty学习完成后即编写.
 
 
 
