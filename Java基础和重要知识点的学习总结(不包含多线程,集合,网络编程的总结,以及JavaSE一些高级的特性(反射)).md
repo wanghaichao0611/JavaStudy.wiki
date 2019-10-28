@@ -1,4 +1,4 @@
-# Java的知识点总结(不包括部分并发和socket)
+# Java的知识点总结
 ## 第一章-Java语言开发环境
 ### 1.JDK是由Java API，所谓API（Application Programming Interface）就是Java提供的标准库供编程人员使用，开发人员需要使用这些类来实现Java语言的功能
 ### 2.一次编译，终生运行的理解:javac.exe将源代码文件转换成字节码文件，JVM的JIT转译成本地机器语言，找到符合自己机器适合的指令.
