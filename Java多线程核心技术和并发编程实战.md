@@ -33,6 +33,7 @@ Condition包含等待队列，等待和通知
 13. Java中的线程池是几乎所有需要异步或并发执行任务的程序都可以使用线程池。由核心线程池和工作存储队列组成。future=submit(callable)这是带有返回值的用法。
 14. CopyOnWriteArrayList:在多线程中写加锁，但是读不加锁。ArrayList-Vector-CopyOnWriteArrayList的进程.
 15. AbstractQueuedSynchronized抽象同步队列：AQS也是基于volatile int state 来管理一个FIFO线程队列，上面的许多并发基于AQS的基础.
+16. Future接口和FutureTask实现类，主要用来异步获得值，类似"闭锁"异步获得值，同样也实现了runnable接口。
 
 # Java并发机制和底层实现原理
 
