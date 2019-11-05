@@ -23,6 +23,18 @@
 8. Lock有公平锁也有非公平锁 lock lock=new ReentrantLock(true/false)//公平锁和非公平锁.
 9. Lock可以实现排队公平有序: try{lock();} finally{unlock();}
 10. ReentrantReadWriteLock(读写锁取代synchronizedList<>),读写互斥，写读互斥，写写互斥，读读异步。
-11. 
+11. Condition是依赖Lock对象的，Condition定义了等待/通知两种类型的方法，Condition condition=lock.newContiditon.await/singnal.
+Condition包含等待队列，等待和通知
+12. ConcurrentHashMap的实现原理和使用:
+* HashMap在多线程中put操作会导致死循环，CPU接近100%，因为多线程会导致HashMap的Entry链表结构(JDK1.7之前)形成环形数据结构，意味着Entry的next节点永远不为空，所以会导致死循环。
+* Hashtable读取都上了synchronized来保证线程安全，竞争激烈效率低。
+* ConcurrentHashMap采用锁分段技术。首先将数据分成一段一段地存储，然后把每一段数据配一把一锁，当一个线程占用锁访问其中一个数据段地时候，其他段地数据也能被其他线程访问。 
+12. Java中的阻塞队列：JDK提供了7个阻塞队列但基本都应用于生产者/消费者模式中，但是7种底层的结构均不同。
+13. Fork/Join框架：并行执行任务的框架，是把一个大任务分割成若干个小任务，最终汇总每个小任务结果后得到大任务的框架(类似二路归并算法)。
+14. Java种的13个原子操作类：Java.util.concurrent.atomic包下的原子类，会用就行不用死记。
+15. Java中的并发工具类:
+* CountDownLatch:允许一个或者多个线程等待其他线程完成操作，类似一个"闭锁"卡住。相似倒计时器，当计数器的值为0的时候就会恢复等待的线程
+* 同步屏障CyclicBarrier:"栅栏"，直到最后一个线程结束前都处于阻塞中。
+* Semaphore:信号量就是指定数量的许可，当一个acquire()被调用，一个许可被调用线程取走，每调用一次release()，一个许可返还给信号量，其他线程继续使用，类似于锁Lock。控制公有资源的的场景，例如数据库连接。
 
 
