@@ -36,5 +36,9 @@ Condition包含等待队列，等待和通知
 * CountDownLatch:允许一个或者多个线程等待其他线程完成操作，类似一个"闭锁"卡住。相似倒计时器，当计数器的值为0的时候就会恢复等待的线程
 * 同步屏障CyclicBarrier:"栅栏"，直到最后一个线程结束前都处于阻塞中。
 * Semaphore:信号量就是指定数量的许可，当一个acquire()被调用，一个许可被调用线程取走，每调用一次release()，一个许可返还给信号量，其他线程继续使用，类似于锁Lock。控制公有资源的的场景，例如数据库连接。
+* Exchanger(交换者)是一个用于线程间协作的工具类。一个线程先执行exchange()方法，它会一直等待第二个线程也执行exchange方法，当两个线程都到达同步点的时，这两个线程就可以交换数据.
+16. Java中的线程池是几乎所有需要异步或并发执行任务的程序都可以使用线程池。由核心线程池和工作存储队列组成。future=submit(callable)这是带有返回值的用法。
+17. CopyOnWriteArrayList:在多线程中写加锁，但是读不加锁。ArrayList-Vector-CopyOnWriteArrayList的进程.
+
 
 
