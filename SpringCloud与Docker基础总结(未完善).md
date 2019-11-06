@@ -45,7 +45,7 @@ eureka:
   serviceUrl:  
    defaultZone: http://localhost:8888/eureka/ //设置与Eureka交互的地址，查询服务和注册服务都需要依赖这个地址。默认是http://localhost:8888/eureka/.  
 ```
-4. Eureka的服务注册中心上注册微服务(@EnableEurekaClient在启动类上加上)
+4. Eureka的服务注册中心上注册微服务(@EnableEurekaClient在启动类上加上)[服务消费者和服务提供者均不同，不要混淆]
 ```
 spring:
  applicaiton:
@@ -66,7 +66,80 @@ spring:
  profiles：peer1  //peer2也是再相互注册就可以完成，以后的微服务再注册可以注册两种上面也可以选择其一注册，因为多个Eureka Server之间的数据会相互同步。
 ```
 6. 健康检查和用户认证请自行解决,不再累述。
+# Ribbon实现刻划断侧负载均衡
+1. Ribbon是Netflix发布的负载均衡器，它有助于控制HTTP和TCP客户端的行为。为Ribbon配置服务提供者列表后，Ribbon就可基于某种负载均衡算法，自动地帮助服务消费者去请求。Ribbo默认为我们提供了很多地负载均衡算法，例如轮询，随机等。也可以自定义地负载均衡算法。
+2. Ribbon整合服务消费者
+```
+@Bean
+@LoadBalance //加上这个注解就可以使RestTemplate具备负载均衡地能力，想要深入请自己看源码。
+public RestTemplate restTemplate(){
+return new RestTemplate();
+}
+```
+3. 虚拟主机名
+`
+服务注册地时候地spring.applicaiton.name会自动映射你的微服务地网络地址(localhost:server port)
+`
+# Feign实现声明式REST调用
+```
+# GET请求多参数的URL(GET不能使用@RequestBody)
 
+方法一:
+@FeignClidnt(name="whc-cloud-user(虚拟主机名上文注册的名字)")
+public interface UserFeignClient{
+@RequestMapping(value="/get",method= RequsetMethod.GET)
+public User get1(@RequsetParam("id")Long id,@RequsetParam("username")String username);
+}
+
+方法二:
+@FeignClidnt(name="whc-cloud-user(虚拟主机名上文注册的名字)")
+public interface UserFeignClient{
+@RequestMapping(value="/get",method= RequsetMethod.GET)
+public User get1(@RequsetParam Map<String,Object> map);
+}
+
+//调用的时候
+public User get(String username,String password){
+HashMap<String,Object> map=Maps.newHashMap();
+map.put("id","1");
+map.put("username","赵亮");
+return this.userFeignClient(feign接口).get2(map);
+}
+```
+```
+# Post请求包含多个参数
+
+# 服务提供者的Controller
+public class UserController{
+@PostMapping("/post")
+public User post(@RequsetBody User user){
+...
+  }
+}
+
+# Feign求请求的时候
+
+@FeignClientI(name="whc-cloud-user")
+public interface UserFeignClient{
+@RequsetMapping(value="/post",method=RequsetMethod.POST)
+public User post(@RequsetBody User user);
+}
+```
+
+```
+#使用Feign上传文件
+
+#一定要导入feign-form相关依赖 feign-form和feign-form-spring(均为@3.0.3)
+
+#编写上传文件的Feign Client
+
+@FeignClient(name="whc-cloud-user",configuration= UploadFeignClient.MultipartSupport.Class)
+public interface UploadFeignClient{
+@RequsetMapping(value="/upload",method= RequstMethod.POST,produces = {MediaType.AOOLCATION_JSON_VALUE},
+consumes = MediaType.MULTIPART_FORM-DATA-VALUE)
+@ResponseBody
+
+```
 
 
 
