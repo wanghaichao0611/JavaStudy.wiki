@@ -43,7 +43,41 @@
 ## 第十一章-多线程(这一章节的知识点总结在并发编程中)
 ### 看并发编程的总结
 ## 第十二章-泛型与容器类
-### 容器类在数据结构和并发中都有参与，也不知道怎么总结，有空会把重要的基础概念和常用集合打上去.
+1. 泛型其实质就是将数据的类型参数化，通过为类，接口及方法设置类型参数定义泛型。(JDK5引入的特性)
+2. 泛型方法与其所在的类是否是泛型没有关系。要定义泛型方法，只有将放行的类型参数置于返回值类型前面即可。在Java中任务方法包括静态方法和构造方法都可声明为泛型方法。泛型方法除了定义不同，调用时与普通方法一样。
+3. 泛型方法与泛型类之间的一个重要差别是，对于泛型方法，不需要把实际的类型传递给泛型方法；但泛型类恰恰相反，即必须把实际的类型参数传递给泛型类。
+4. class ClassName<T extends anyClass> 该语句表示"T"是ClassName类的类型参数，且T有一个限制，即T必须是anyClass类或是继承了anyClass类的子类或者实现了anyClass接口的类。在进行泛型的时候都必须使用extends关键字
+5. (GeneralType(泛型类名)<?(创建泛型对象) extends List>o) o就是泛型对象。
+6. List接口:
+* 非线程安全数组列表类ArrayList,线程安全数组Vector(效率低因为用了synchronized关键字修饰),链表类LinkedList(data,prev,next)
+7. 四种元素遍历方式
+```
+# 第一种方式是用的foreach循环语句
+for(type element:array){
+  System.out.println(element);
+}
+
+#第二种方式是利用Collection接口中定义的toArray方法将容器对象转换为数组，然后再用for循环语句对数组每个元素进行访问。
+Object[] e=c.toArray();  //c是重写了 toArray()方法的容器所实现类的对象
+for(int i=o;i<e.length;i++){
+  Object o=e[i]  
+ System.out.println(o);
+}
+
+#第三种方式是利用sieze()和get()方法进行遍历。即先获取容器内元素的总个数，然后取出每个位置上的元素并访问
+for(int i=o;i<c.size();i++){
+  Object o=c.get(i);
+ System.out.println(i);
+}
+
+# 第四种方式就是利用Java提供的迭代器功能。由于Collection接口声明继承Itreator接口，因此每个实现Collection接口的容器对象都可调用iterator()方法返回一个迭代器。
+Itreator it=c.iterator();    //c是重写了 iterator()方法的容器所实现的类的对象
+while(it.hasNext())         //判断是否仍有元素未被迭代
+{
+  Object o=it.next();      //取出下一个未被迭代的元素
+  System.out.println(o);   //输出o元素
+}
+```
 ## 第十三章-第十六章 Java的GUI
 ### 一般不重要不总结.
 ## 第十七章-Java数据库程序设计
